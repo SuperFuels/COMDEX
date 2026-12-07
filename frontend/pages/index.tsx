@@ -234,7 +234,7 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section aria-label="Interactive business automation story" className="border-b border-slate-200 bg-white px-2 py-12 sm:px-5 lg:py-16">
+          <section id="plumbing-story" aria-label="Interactive business automation story" className="scroll-mt-5 border-b border-slate-200 bg-white px-2 py-12 sm:px-5 lg:py-16">
             <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_22px_70px_rgba(7,19,41,.08)]">
               <AutoHeightIframe
                 title="Tessaris business automation demonstration"

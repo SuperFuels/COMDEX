@@ -1,46 +1,43 @@
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, ClipboardList, ReceiptText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { tradeCampaigns, tradeSlugs } from "@/lib/trade-campaigns";
 
-const officeFlow = [
+const plumbingWorkflow = [
   {
-    title: "New enquiries",
-    copy: "Si picks up new enquiries from connected channels, follows up for the details and books jobs into your diary within your rules.",
+    title: "Bring in the work",
+    copy: "The owner wants more local repair jobs. The AI board helps choose who to reach, and Aion runs an email campaign and tracks the enquiries it brings in.",
   },
   {
-    title: "Quotes and follow-ups",
-    copy: "You price the work. Si gets your quote ready to send and follows up if the customer goes quiet.",
+    title: "Reply and book",
+    copy: "A customer reports a recurring leak through the website. Aion asks for the address and a photo, checks the diary and books a visit so you can price the repair.",
   },
   {
-    title: "Invoices and payments",
-    copy: "When a job is marked done, Si prepares the invoice from the job details and follows up on overdue payments.",
+    title: "Send the quote and manage the job",
+    copy: "When you write up a quote, Aion sends it and follows up if the customer goes quiet. Once they accept, it books the job, keeps the job details together and confirms the appointment with the customer.",
   },
   {
-    title: "Sales and marketing",
-    copy: "Si keeps leads moving, follows up with past customers and prepares and schedules campaigns you’ve agreed.",
+    title: "Invoice, reconcile and follow through",
+    copy: "Mark the job complete and Aion creates and sends the invoice. It chases overdue payments, matches incoming payments to invoices with Xero connected and handles customer queries and receipts.",
   },
 ];
 
 const examples = [
   {
-    icon: ClipboardList,
-    title: "Chase the quote",
-    copy: "A boiler quote hasn’t had a reply. Tessaris can draft a reminder and follow the schedule you agree.",
-    trade: "plumbers",
-  },
-  {
-    icon: ReceiptText,
     title: "Bill for the extras",
-    copy: "Two extra sockets were agreed on site. Keep the approval with the job and carry the charge into the invoice draft.",
+    copy: "The customer agrees to two extra sockets on site. Once you record the change, Aion includes it in the invoice when the job is complete.",
     trade: "electricians",
   },
   {
-    icon: CalendarDays,
-    title: "Remember the next service",
-    copy: "A landlord’s boiler service is due. Flag the date and get a booking reminder ready.",
-    trade: "gas-engineers",
+    title: "Book the next boiler service",
+    copy: "A landlord’s annual service is coming up. Aion sends the reminder, offers a slot and confirms the booking.",
+    trade: "plumbers",
+  },
+  {
+    title: "Follow up on a roof survey",
+    copy: "A homeowner fills out your roof repair form. Aion asks for photos and books a survey, then follows up once your quote goes out.",
+    trade: "roofers",
   },
 ] as const;
 
@@ -48,22 +45,22 @@ export default function UKTradesPage() {
   return (
     <>
       <Head>
-        <title>Tessaris for UK Trades | Your AI back office</title>
-        <meta name="description" content="Tessaris runs the office work for UK trades, from new enquiries and bookings to quotes, invoices and payment follow-ups." />
+        <title>Tessaris Si for UK Trades | AI that runs your day-to-day operations</title>
+        <meta name="description" content="Aion runs day-to-day operations for UK trades, from marketing, website enquiries and bookings to job management, invoices and payment follow-up." />
         <link rel="canonical" href="https://tessaris.ai/for" />
       </Head>
       <div className="bg-[#f6f8fc] px-5 pb-14 pt-5 text-[#071329] sm:px-8 sm:pt-8">
         <div className="mx-auto max-w-[1176px]">
           <section className="grid overflow-hidden rounded-[28px] bg-[#0b245c] text-white md:grid-cols-[1.15fr_1fr]">
             <div className="self-center px-6 py-8 sm:px-10 sm:py-12">
-              <p className="text-sm font-bold text-blue-200">Tessaris for UK trades</p>
-              <h1 className="mt-3 max-w-xl text-balance text-4xl font-black leading-[1.06] tracking-tight lg:text-6xl">Finish the job. Keep your evening.</h1>
-              <p className="mt-4 max-w-md text-lg leading-7 text-blue-100">Tessaris runs the office while you’re on the tools. New enquiries get followed up, jobs get booked, quotes get chased and late payments get reminders. Take on more work without having to hire someone just to keep up with the admin.</p>
+              <p className="text-sm font-bold text-blue-200">Tessaris Si for UK trades</p>
+              <h1 className="mt-3 max-w-xl text-balance text-4xl font-black leading-[1.06] tracking-tight lg:text-6xl">You do the work on site. Aion runs the work around it.</h1>
+              <p className="mt-4 max-w-lg text-lg leading-7 text-blue-100">Aion is the AI that runs your day-to-day business operations. It brings in enquiries, replies to customers, books jobs and follows through until you’re paid. Spend fewer evenings catching up on admin and grow without having to build an office team.</p>
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <Link href="/waitlist?interest=setup" className="inline-flex items-center gap-2 !rounded-full !border-0 !bg-[#ffdc79] !px-6 !py-3 font-extrabold !text-[#14213b] hover:!bg-[#ffe7a5]">
                   Get help setting up <ArrowRight size={17} aria-hidden="true" />
                 </Link>
-                <a href="#choose-your-trade" className="!border-0 !bg-transparent !px-0 font-bold !text-white underline">Find your trade</a>
+                <a href="#trade-office" className="!border-0 !bg-transparent !px-0 font-bold !text-white underline">See Aion at work</a>
               </div>
             </div>
             <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:min-h-[370px]">
@@ -84,26 +81,46 @@ export default function UKTradesPage() {
           </section>
 
           <section className="mt-10 rounded-[28px] border border-blue-100 bg-[#eaf1ff] p-6 sm:p-8" aria-labelledby="trade-office">
-            <h2 id="trade-office" className="text-3xl font-black tracking-tight">From first enquiry to getting paid</h2>
+            <h2 id="trade-office" className="scroll-mt-5 text-3xl font-black tracking-tight">Follow a plumbing job from campaign to payment</h2>
             <p className="mt-3 max-w-3xl leading-7 text-slate-700">
-              Si is the superintelligence behind Tessaris. It coordinates the office work as it comes in, using the tools you connect. You set the rules once for what runs automatically and what comes back to you for approval.
+              Each event starts the next step. An enquiry starts a conversation, an accepted quote triggers a booking and a completed job triggers billing. Aion uses the tools you connect and the rules you set for what runs automatically or comes back to you for a decision.
             </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {officeFlow.map(({ title, copy }) => (
-                <article key={title} className="rounded-2xl bg-white p-5">
+            <ol className="mt-6 grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {plumbingWorkflow.map(({ title, copy }) => (
+                <li key={title} className="rounded-2xl bg-white p-5">
                   <h3 className="text-lg font-extrabold">{title}</h3>
                   <p className="mt-2 leading-6 text-slate-700">{copy}</p>
-                </article>
+                </li>
               ))}
+            </ol>
+            <Link href="/#plumbing-story" className="mt-5 inline-flex items-center gap-2 !border-0 !bg-transparent !p-0 font-bold !text-blue-800 underline">
+              Play the full plumbing story <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </section>
+
+          <section className="mt-10" aria-labelledby="beyond-jobs">
+            <h2 id="beyond-jobs" className="text-3xl font-black tracking-tight">What else Aion handles</h2>
+            <div className="mt-5 grid gap-3 md:grid-cols-3">
+              <article className="rounded-2xl border border-slate-200 bg-white p-6">
+                <h3 className="text-xl font-extrabold">Customer enquiries and care</h3>
+                <p className="mt-2 leading-6 text-slate-700">Aion works directly through your website, enquiry forms and connected email. It can book a quote visit or a job, answer questions and send updates while you’re on site. Phone answering can be set up too.</p>
+              </article>
+              <article className="rounded-2xl border border-slate-200 bg-white p-6">
+                <h3 className="text-xl font-extrabold">Marketing and sales</h3>
+                <p className="mt-2 leading-6 text-slate-700">Aion runs email campaigns, keeps in touch with past customers and follows up with new leads to keep your diary moving.</p>
+              </article>
+              <article className="rounded-2xl border border-slate-200 bg-white p-6">
+                <h3 className="text-xl font-extrabold">HR and business advice</h3>
+                <p className="mt-2 leading-6 text-slate-700">Automate routine HR admin and bring bigger decisions to your AI board of advisers. Aion coordinates the work that follows an agreed decision.</p>
+              </article>
             </div>
           </section>
 
           <section className="mt-10" aria-labelledby="trade-examples">
             <h2 id="trade-examples" className="text-3xl font-black tracking-tight">See what Tessaris can take off your plate</h2>
             <div className="mt-5 grid gap-3 md:grid-cols-3">
-              {examples.map(({ icon: Icon, title, copy, trade }) => (
+              {examples.map(({ title, copy, trade }) => (
                 <article key={trade} className="rounded-2xl border border-slate-200 bg-white p-6">
-                  <Icon className="mb-3 text-blue-700" size={24} aria-hidden="true" />
                   <h3 className="text-xl font-extrabold">{title}</h3>
                   <p className="mt-2 leading-6 text-slate-700">{copy}</p>
                   <Link href={`/for/${trade}`} className="mt-4 inline-flex !border-0 !bg-transparent !p-0 font-bold !text-blue-800 underline">See it for {tradeCampaigns[trade].label.toLowerCase()}</Link>
