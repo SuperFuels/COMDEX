@@ -42,7 +42,7 @@ export default function SetupPage() {
               Get Tessaris set up for your business.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-[#563360]">
-              A Tessaris specialist sets up your workspace, connects your tools and agrees how Aion should work in your business. You pay a fixed starting fee for the agreed setup, separate from your Tessaris subscription.
+              A Tessaris specialist sets up your workspace, connects your tools and agrees how Si should work in your business. You pay a fixed starting fee for the agreed setup, separate from your Tessaris subscription.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link href="/waitlist?interest=setup" className={linkStyle}>
@@ -80,9 +80,9 @@ export default function SetupPage() {
           </section>
 
           <section className="rounded-2xl border border-[#ead7ef] bg-[#fbf7fd] p-6 md:col-span-2 sm:p-8" aria-labelledby="setup-extras">
-            <h2 id="setup-extras" className="text-2xl font-black tracking-tight">When you want Aion to run the back office</h2>
+            <h2 id="setup-extras" className="text-2xl font-black tracking-tight">When you want Si to run the back office</h2>
             <p className="mt-3 max-w-3xl leading-7 text-slate-700">
-              With a full implementation, Aion can respond to enquiries as they arrive, book visits, follow up quotes and send invoices when jobs are complete. We scope and quote the workflows and connections you need. You decide which actions run automatically and which come back to you.
+              With a full implementation, Si can respond to enquiries as they arrive, book visits, follow up quotes and send invoices when jobs are complete. We scope and quote the workflows and connections you need. You decide which actions run automatically and which come back to you.
             </p>
             <p className="mt-3 max-w-3xl leading-7 text-slate-700">
               A sole trader connecting email and chasing quotes needs a different setup from a 50-person team with multiple departments and approval rules.
