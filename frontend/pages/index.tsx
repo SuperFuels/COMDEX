@@ -1,4 +1,5 @@
 import Head from "next/head";
+import SetupCallout from "@/components/SetupCallout";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -205,6 +206,9 @@ export default function HomePage() {
                     Join the waitlist <ArrowRight size={18} className="transition group-hover:translate-x-1" />
                   </Link>
                   <a href="#outcomes" className="inline-flex min-h-14 items-center justify-center rounded-full border border-slate-300 !bg-white px-7 py-3 text-base font-extrabold !text-[#071329] transition hover:border-blue-300 hover:!bg-blue-50">See what it can do</a>
+                </div>
+                <div className="mx-auto mt-7 max-w-4xl text-left">
+                  <SetupCallout />
                 </div>
                 <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold text-slate-600">
                   {["Built for owner-led businesses", "Works within your rules", "Keeps routine work moving"].map((item) => <span key={item} className="inline-flex items-center gap-2"><Check size={16} className="text-[#18a690]" />{item}</span>)}

@@ -68,8 +68,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(503).json({ error: "waitlist_email_not_configured" });
   }
 
+  const setup = req.body?.requestType === "setup";
   const lines = [
-    "New Tessaris launch waitlist request",
+    setup ? "New Tessaris Setup enquiry" : "New Tessaris launch waitlist request",
     "",
     `Name: ${name}`,
     `Email: ${email}`,
@@ -98,7 +99,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         from,
         to: [WAITLIST_RECIPIENT],
         reply_to: email,
-        subject: `Waitlist: ${safeHeader(businessName)} — ${safeHeader(name)}`,
+        subject: `${setup ? "Setup enquiry" : "Waitlist"}: ${safeHeader(businessName)} — ${safeHeader(name)}`,
         text: lines.join("\n"),
       }),
     });

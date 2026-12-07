@@ -1,5 +1,7 @@
 "use client";
 
+import SetupCallout from "@/components/SetupCallout";
+
 import Head from "next/head";
 import Link from "next/link";
 import { Check, CreditCard, Gift, ShieldCheck, Users } from "lucide-react";
@@ -155,6 +157,10 @@ export default function PricingPage() {
             <h1>Intelligence that grows with your business.</h1>
             <p>Start with the core platform, then add the monthly intelligence capacity and governance your team needs.</p>
           </header>
+
+          <div className="mx-auto mb-8 max-w-[1460px]">
+            <SetupCallout />
+          </div>
 
           <div className={styles.planGrid}>
             <article className={styles.planCard}>

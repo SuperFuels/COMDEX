@@ -16,6 +16,7 @@ export default function WaitlistPage() {
   const router = useRouter();
   const plan = useMemo(() => queryValue(router.query.plan), [router.query.plan]);
   const credits = useMemo(() => queryValue(router.query.credits), [router.query.credits]);
+  const setup = queryValue(router.query.interest) === "setup";
   const [status, setStatus] = useState<FormStatus>("idle");
   const [error, setError] = useState("");
 
@@ -31,7 +32,7 @@ export default function WaitlistPage() {
       const response = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, plan, credits }),
+        body: JSON.stringify({ ...values, plan, credits, requestType: setup ? "setup" : "waitlist" }),
       });
 
       if (!response.ok) throw new Error("submission_failed");
@@ -46,7 +47,7 @@ export default function WaitlistPage() {
   return (
     <>
       <Head>
-        <title>Join the waitlist — Tessaris</title>
+        <title>{setup ? "Request setup — Tessaris" : "Join the waitlist — Tessaris"}</title>
         <meta name="description" content="Join the Tessaris launch waitlist and tell us a little about your business." />
       </Head>
 
@@ -55,13 +56,15 @@ export default function WaitlistPage() {
           <section className="bg-[#071329] px-7 py-10 text-white sm:px-10 sm:py-14">
             <div className="text-[11px] font-black uppercase tracking-[.2em] text-blue-300">Tessaris launch</div>
             <h1 className="mt-5 text-balance text-4xl font-black leading-[1.02] tracking-[-.045em] sm:text-5xl">
-              Join the waitlist for Si.
+              {setup ? "Request Tessaris Setup." : "Join the waitlist for Si."}
             </h1>
             <p className="mt-6 text-base leading-7 text-slate-300">
-              Tell us about your business and what you want Tessaris to help run. We will contact you as launch access becomes available.
+              {setup
+                ? "Tell us what you want to get working. We’ll follow up about scope, availability and pricing."
+                : "Tell us about your business and what you want Tessaris to help run. We will contact you as launch access becomes available."}
             </p>
             <div className="mt-9 grid gap-4 text-sm font-semibold text-slate-200">
-              {["Early launch updates", "A conversation about your business needs", "No payment or commitment"].map((item) => (
+              {[setup ? "Hands-on setup by our team" : "Early launch updates", "A conversation about your business needs", "No payment or commitment"].map((item) => (
                 <div key={item} className="flex items-center gap-3"><Check size={17} className="text-[#36d7c1]" />{item}</div>
               ))}
             </div>
@@ -76,7 +79,7 @@ export default function WaitlistPage() {
             {status === "success" ? (
               <div className="flex min-h-[520px] flex-col items-center justify-center text-center">
                 <div className="grid h-16 w-16 place-items-center rounded-full bg-emerald-50 text-emerald-700"><Check size={30} /></div>
-                <h2 className="mt-6 text-3xl font-black tracking-[-.035em]">You are on the waitlist.</h2>
+                <h2 className="mt-6 text-3xl font-black tracking-[-.035em]">{setup ? "Setup request received." : "You are on the waitlist."}</h2>
                 <p className="mt-3 max-w-md leading-7 text-slate-600">Thank you. Your details have reached the Tessaris launch team and we will be in touch.</p>
                 <Link href="/" className="mt-8 inline-flex items-center gap-2 !border-0 !bg-transparent font-extrabold !text-[#1748e5]"><ArrowLeft size={17} />Back to Tessaris</Link>
               </div>
@@ -108,9 +111,9 @@ export default function WaitlistPage() {
                 {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{error}</p>}
 
                 <button type="submit" disabled={status === "submitting"} className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full !border-0 !bg-[#1748e5] px-6 py-3 font-extrabold !text-white shadow-[0_14px_30px_rgba(23,72,229,.22)] transition hover:!bg-[#1039bc] disabled:cursor-wait disabled:opacity-60">
-                  {status === "submitting" ? "Joining…" : "Join the waitlist"}<Send size={17} />
+                  {status === "submitting" ? "Sending…" : setup ? "Send setup request" : "Join the waitlist"}<Send size={17} />
                 </button>
-                <p className="text-center text-xs leading-5 text-slate-500">We will use these details only to respond about Tessaris launch access.</p>
+                <p className="text-center text-xs leading-5 text-slate-500">{setup ? "We will use these details only to respond to your setup request." : "We will use these details only to respond about Tessaris launch access."}</p>
               </form>
             )}
           </section>
