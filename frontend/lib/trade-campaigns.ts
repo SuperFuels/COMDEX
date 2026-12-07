@@ -21,7 +21,7 @@ const tradeCampaigns = {
   electricians: {
     label: "Electrical contractors",
     audience: "For UK electricians and electrical contractors",
-    headline: "You do the wiring. We help with the paperwork.",
+    headline: "You do the wiring. The AI does the paperwork.",
     summary: "Chase quotes, keep track of extras on site and make sure finished jobs get invoiced.",
     photoAlt: "An electrician fitting a double wall socket in a home renovation",
     exampleNote: "The customer asked for two extra sockets during the rewire.",
