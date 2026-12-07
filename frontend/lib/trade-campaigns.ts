@@ -2,7 +2,8 @@ const tradeCampaigns = {
   plumbers: {
     label: "Plumbing and heating",
     audience: "For UK plumbers and plumbing firms",
-    headline: "You fix the leaks. We help with the paperwork.",
+    headline: "You fix the leaks.",
+    emphasis: "We help with the paperwork.",
     summary: "Keep up with call-outs, chase boiler quotes and get finished jobs ready to invoice.",
     photoAlt: "A plumber tightening a pipe fitting beneath a kitchen sink",
     exampleNote: "The boiler quote went out last Tuesday. No reply yet.",
@@ -21,7 +22,8 @@ const tradeCampaigns = {
   electricians: {
     label: "Electrical contractors",
     audience: "For UK electricians and electrical contractors",
-    headline: "You do the wiring. The AI does the paperwork.",
+    headline: "You do the wiring.",
+    emphasis: "The AI does the paperwork.",
     summary: "Chase quotes, keep track of extras on site and make sure finished jobs get invoiced.",
     photoAlt: "An electrician fitting a double wall socket in a home renovation",
     exampleNote: "The customer asked for two extra sockets during the rewire.",
@@ -40,7 +42,8 @@ const tradeCampaigns = {
   roofers: {
     label: "Roofers",
     audience: "For UK roofers and roofing firms",
-    headline: "You fix the roof. The AI does the paperwork.",
+    headline: "You fix the roof.",
+    emphasis: "The AI does the paperwork.",
     summary: "Follow up survey quotes, record extras and keep invoices moving.",
     photoAlt: "A roofer inspecting a slate roof from a scaffold",
     exampleNote: "The team found rotten timber once the old tiles came off.",
@@ -59,7 +62,8 @@ const tradeCampaigns = {
   "gas-engineers": {
     label: "Gas engineers",
     audience: "For UK gas and heating engineers",
-    headline: "You service the boiler. The AI does the paperwork.",
+    headline: "You service the boiler.",
+    emphasis: "The AI does the paperwork.",
     summary: "Keep track of annual services, appointment reminders and the records you already issue.",
     photoAlt: "A heating engineer checking a wall-mounted boiler with a tablet",
     exampleNote: "The boiler service at a rental property is due next month.",
@@ -78,7 +82,8 @@ const tradeCampaigns = {
   "fire-safety-engineers": {
     label: "Fire safety engineers",
     audience: "For UK fire safety service firms",
-    headline: "You inspect the site. The AI does the paperwork.",
+    headline: "You inspect the site.",
+    emphasis: "The AI does the paperwork.",
     summary: "Stay on top of repeat visits, site reports and quotes for remedial work.",
     photoAlt: "A technician checking a fire extinguisher in a commercial corridor",
     exampleNote: "The engineer has recorded a fault during a routine service.",
@@ -97,7 +102,8 @@ const tradeCampaigns = {
   "security-system-installers": {
     label: "Security system installers",
     audience: "For UK alarm and CCTV installers",
-    headline: "You fit the system. The AI does the paperwork.",
+    headline: "You fit the system.",
+    emphasis: "The AI does the paperwork.",
     summary: "Keep surveys, installation dates and maintenance follow-ups together.",
     photoAlt: "A security installer fitting a dome CCTV camera in a shop",
     exampleNote: "The shop’s CCTV survey is complete and the owner is waiting for a quote.",
@@ -116,7 +122,8 @@ const tradeCampaigns = {
   contractors: {
     label: "Contractors",
     audience: "For UK builders and general contractors",
-    headline: "You run the build. The AI does the paperwork.",
+    headline: "You run the build.",
+    emphasis: "The AI does the paperwork.",
     summary: "Keep site updates, agreed changes and payment milestones from getting lost.",
     photoAlt: "Two contractors reviewing plans on a house extension",
     exampleNote: "The client has approved a change halfway through an extension.",
@@ -135,7 +142,8 @@ const tradeCampaigns = {
   landscapers: {
     label: "Landscapers",
     audience: "For UK landscapers and garden maintenance firms",
-    headline: "You do the landscaping. The AI does the paperwork.",
+    headline: "You do the landscaping.",
+    emphasis: "The AI does the paperwork.",
     summary: "Keep garden quotes, changes and recurring visits organised while you’re out on jobs.",
     photoAlt: "A landscaper aligning paving on a garden path",
     exampleNote: "The customer wants a larger patio after seeing the layout.",
