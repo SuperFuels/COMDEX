@@ -2,31 +2,26 @@ import type { GetStaticPaths, GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check, ClipboardList, Droplets, ReceiptText, Zap } from "lucide-react";
-import { tradeCampaign, type TradeSlug } from "@/lib/trade-campaigns";
+import { ArrowRight, Check, ClipboardList, ReceiptText } from "lucide-react";
+import { isTradeSlug, tradeCampaigns, tradeSlugs, type TradeSlug } from "@/lib/trade-campaigns";
 
 export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: ["/for/plumbers", "/for/electricians"],
+  paths: tradeSlugs.map((trade) => ({ params: { trade } })),
   fallback: false,
 });
 
 export const getStaticProps: GetStaticProps<{ trade: TradeSlug }> = async ({ params }) => {
   const trade = params?.trade;
-  if (trade !== "plumbers" && trade !== "electricians") return { notFound: true };
+  if (!isTradeSlug(trade)) return { notFound: true };
   return { props: { trade } };
 };
 
 const primaryLink = "inline-flex items-center justify-center gap-2 rounded-full !border-0 !bg-[#1748e5] !px-6 !py-3 font-extrabold !text-white hover:!bg-[#1039bc]";
 
-const trades = [
-  { slug: "electricians", label: "Electricians", icon: Zap },
-  { slug: "plumbers", label: "Plumbing & heating", icon: Droplets },
-] as const;
-
 const priorityIcons = [ClipboardList, Check, ReceiptText];
 
 export default function TradePage({ trade }: { trade: TradeSlug }) {
-  const campaign = tradeCampaign(trade)!;
+  const campaign = tradeCampaigns[trade];
   const request = { pathname: "/waitlist", query: { interest: "setup", trade } };
 
   return (
@@ -38,18 +33,10 @@ export default function TradePage({ trade }: { trade: TradeSlug }) {
       </Head>
       <div className="bg-[#f6f8fc] text-[#071329]">
         <div className="mx-auto max-w-[1240px] px-5 pt-5 sm:px-8 sm:pt-7">
-          <nav aria-label="Choose your trade" className="mb-5 flex flex-wrap items-center gap-2 sm:mb-7 sm:gap-3">
-            <span className="mr-1 text-sm font-bold text-slate-600">Choose your trade</span>
-            {trades.map(({ slug, label, icon: Icon }) => (
-              <Link
-                key={slug}
-                href={`/for/${slug}`}
-                aria-current={slug === trade ? "page" : undefined}
-                className={`inline-flex items-center gap-2 !rounded-full !px-4 !py-2 text-sm font-bold ${slug === trade ? "!border-[#1748e5] !bg-[#e4edff] !text-[#1236a0]" : "!border-slate-300 !bg-white !text-[#071329] hover:!bg-blue-50"}`}
-              >
-                <Icon size={16} aria-hidden="true" />{label}
-              </Link>
-            ))}
+          <nav aria-label="Trades" className="mb-5 flex flex-wrap items-center gap-2 text-sm font-bold text-slate-600 sm:mb-7">
+            <Link href="/for" className="!border-0 !bg-transparent !p-0 !text-blue-800 underline">All UK trades</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{campaign.label}</span>
           </nav>
 
           <section className="grid overflow-hidden rounded-[28px] bg-[#0b245c] text-white md:grid-cols-[1.05fr_1fr]">

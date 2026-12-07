@@ -12,7 +12,7 @@ const HUDOverlay = dynamic(() => import("@/components/HUD/HUDOverlay"), { ssr: f
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter();
-  const tradeLanding = router.pathname === "/for/[trade]";
+  const tradeLanding = router.pathname === "/for" || router.pathname === "/for/[trade]";
   const immersive =
     router.pathname.startsWith("/glyphnet") ||
     router.pathname.startsWith("/pilot/mobile") ||
