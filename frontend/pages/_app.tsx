@@ -12,23 +12,23 @@ const HUDOverlay = dynamic(() => import("@/components/HUD/HUDOverlay"), { ssr: f
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter();
-  const tradeLanding = router.pathname === "/for" || router.pathname === "/for/[trade]";
+  const scrollableLanding = ["/for", "/for/[trade]", "/setup"].includes(router.pathname);
   const immersive =
     router.pathname.startsWith("/glyphnet") ||
     router.pathname.startsWith("/pilot/mobile") ||
     router.query.embed === "tessaris";
 
   return (
-    <div className={`flex bg-bg-page text-text-primary font-sans ${tradeLanding ? "h-dvh" : "min-h-screen"}`}>
+    <div className={`flex bg-bg-page text-text-primary font-sans ${scrollableLanding ? "h-dvh" : "min-h-screen"}`}>
       {!immersive && <HUDOverlay />}
 
       <div className="flex-1 flex flex-col">
         {!immersive && <Navbar />}
 
-        {/* Trade pages scroll below the header because the global CSS locks document scrolling. */}
+        {/* These landing pages scroll below the header because the global CSS locks document scrolling. */}
         <main
-          className={`flex-1 relative ${tradeLanding ? "min-h-0 overflow-y-auto" : ""}`}
-          tabIndex={tradeLanding ? 0 : undefined}
+          className={`flex-1 relative ${scrollableLanding ? "min-h-0 overflow-y-auto" : ""}`}
+          tabIndex={scrollableLanding ? 0 : undefined}
         >
           <Component {...pageProps} />
         </main>

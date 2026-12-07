@@ -26,7 +26,7 @@ export default function TradePage({ trade }: { trade: TradeSlug }) {
   return (
     <>
       <Head>
-        <title>{`Tessaris for ${campaign.label.toLowerCase()} | AI office support`}</title>
+        <title>{`Tessaris for ${campaign.label.toLowerCase()} | AI back office`}</title>
         <meta name="description" content={campaign.summary} />
         <link rel="canonical" href={`https://tessaris.ai/for/${trade}`} />
       </Head>
@@ -54,7 +54,7 @@ export default function TradePage({ trade }: { trade: TradeSlug }) {
 
         <section className="py-12 sm:py-20" aria-labelledby="trade-priorities">
           <div className={tradeWidth}>
-            <h2 id="trade-priorities" className={tradeHeading}>What can we take off your plate?</h2>
+            <h2 id="trade-priorities" className={tradeHeading}>What Aion takes care of</h2>
             <div className="mt-7 grid gap-6 md:grid-cols-3 md:gap-8 lg:mt-10">
               {campaign.priorities.map(([title, copy], index) => {
                 const Icon = priorityIcons[index];
@@ -93,7 +93,7 @@ export default function TradePage({ trade }: { trade: TradeSlug }) {
             <div>
               <h2 id="trade-setup" className={tradeHeading}>Want our team to set it up?</h2>
               <p className="mt-4 max-w-3xl leading-7 text-slate-300">
-                Tell us what’s taking up your evenings. We’ll check what can connect, agree the price and set up the first job with you. You decide what happens automatically.
+                Tell us which parts of the back office you want Aion to run. We’ll agree what to connect, what Aion can do automatically and what needs your sign-off. You’ll know the price before you pay.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

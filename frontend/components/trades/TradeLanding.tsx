@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 
 export const tradeWidth = "mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12";
-export const tradeHeading = "text-balance text-3xl font-black leading-[1.06] tracking-[-.04em] sm:text-5xl";
+export const tradeHeading = "text-balance text-3xl font-black leading-[1.06] tracking-tight sm:text-5xl";
 export const tradeEyebrow = "text-xs font-black uppercase tracking-[.16em] text-[#1748e5]";
 export const tradePrimaryLink = "inline-flex min-h-14 items-center justify-center gap-3 !rounded-full !border-0 !bg-[#1748e5] !px-7 !py-3 text-base font-extrabold !text-white shadow-[0_16px_38px_rgba(23,72,229,.22)] hover:!bg-[#1039bc]";
 export const tradeTextLink = "inline-flex min-h-11 items-center gap-2 !border-0 !bg-transparent !p-0 font-bold !text-[#1748e5] underline hover:!text-[#1039bc]";
@@ -26,10 +26,10 @@ export function TradeHero({ audience, headline, emphasis, summary, photo, photoA
         <div className="grid items-center gap-8 pb-12 pt-9 sm:gap-12 sm:pb-16 sm:pt-12 lg:grid-cols-[1.12fr_1fr] lg:gap-14 lg:pb-20 xl:gap-20">
           <div className="min-w-0">
             <p className={tradeEyebrow}>{audience}</p>
-            <h1 className="mt-4 text-balance text-4xl font-black leading-[1.02] tracking-[-.05em] sm:text-6xl xl:text-[4.125rem]">
+            <h1 className="mt-4 text-balance text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl xl:text-[4.125rem]">
               {headline} <span className="block text-balance text-[#1748e5]">{emphasis}</span>
             </h1>
-            <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-slate-600 sm:mt-6 sm:text-lg">{summary}</p>
+            <p className="mt-5 max-w-[58ch] text-lg leading-8 text-slate-600 sm:mt-6 sm:text-xl sm:leading-9">{summary}</p>
             {children}
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[26px] border border-blue-100 bg-blue-50 shadow-[0_24px_70px_rgba(7,19,41,.14)]">

@@ -54,8 +54,8 @@ export default function UKTradesPage() {
         <TradeHero
           audience="Tessaris Si for UK trades"
           headline="You do the work on site."
-          emphasis="Aion runs the work around it."
-          summary="Aion is the AI that runs your day-to-day business operations. It brings in enquiries, replies to customers, books jobs and follows through until you’re paid. Spend fewer evenings catching up on admin and grow without having to build an office team."
+          emphasis="Aion runs the back office."
+          summary="Once Aion is connected to your business, a new enquiry can reach your diary while you’re still on a job. Aion replies to customers, follows up quotes, sends invoices when work is complete and chases late payments. You do the trade and decide what Aion can handle on its own."
           photo="/trades/electricians.webp"
           photoAlt={tradeCampaigns.electricians.photoAlt}
         >
@@ -147,7 +147,7 @@ export default function UKTradesPage() {
           <div className={`grid justify-items-start gap-5 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 ${tradeWidth}`}>
             <div>
               <h2 id="trades-setup" className={tradeHeading}>Need a hand getting set up?</h2>
-              <p className="mt-4 max-w-2xl leading-7 text-slate-300">Any UK trade can enquire. Tell us what’s taking up your time and we’ll agree what we can set up and what it will cost before you pay.</p>
+              <p className="mt-4 max-w-2xl leading-7 text-slate-300">Tell us which parts of the back office you want Aion to run. We’ll agree which tools and workflows to connect, what Aion can do automatically and what it will cost before you pay.</p>
             </div>
             <Link href="/waitlist?interest=setup" className={tradePrimaryLink}>
               Talk to us about setup <ArrowRight size={18} aria-hidden="true" />
