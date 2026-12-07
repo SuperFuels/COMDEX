@@ -209,6 +209,11 @@ export default function HomePage() {
                 </div>
                 <div className="mx-auto mt-7 max-w-4xl text-left">
                   <SetupCallout />
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 px-2 text-sm text-slate-600">
+                    <span>Explore Tessaris for your trade</span>
+                    <Link href="/for/plumbers" className="!border-0 !bg-transparent !p-0 font-bold !text-blue-800 underline">Plumbing and heating</Link>
+                    <Link href="/for/electricians" className="!border-0 !bg-transparent !p-0 font-bold !text-blue-800 underline">Electrical contractors</Link>
+                  </div>
                 </div>
                 <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold text-slate-600">
                   {["Built for owner-led businesses", "Works within your rules", "Keeps routine work moving"].map((item) => <span key={item} className="inline-flex items-center gap-2"><Check size={16} className="text-[#18a690]" />{item}</span>)}

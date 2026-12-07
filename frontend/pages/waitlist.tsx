@@ -1,6 +1,7 @@
 "use client";
 
 import Head from "next/head";
+import { tradeCampaign } from "@/lib/trade-campaigns";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { FormEvent, useMemo, useState } from "react";
@@ -17,6 +18,8 @@ export default function WaitlistPage() {
   const plan = useMemo(() => queryValue(router.query.plan), [router.query.plan]);
   const credits = useMemo(() => queryValue(router.query.credits), [router.query.credits]);
   const setup = queryValue(router.query.interest) === "setup";
+  const trade = setup ? queryValue(router.query.trade) : "";
+  const campaign = tradeCampaign(trade);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [error, setError] = useState("");
 
@@ -32,7 +35,7 @@ export default function WaitlistPage() {
       const response = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, plan, credits, requestType: setup ? "setup" : "waitlist" }),
+        body: JSON.stringify({ ...values, plan, credits, trade, requestType: setup ? "setup" : "waitlist" }),
       });
 
       if (!response.ok) throw new Error("submission_failed");
@@ -63,6 +66,7 @@ export default function WaitlistPage() {
                 ? "Tell us what you want to get working. We’ll follow up about scope, availability and pricing."
                 : "Tell us about your business and what you want Tessaris to help run. We will contact you as launch access becomes available."}
             </p>
+            {campaign && <p className="mt-4 font-bold text-blue-200">{campaign.label}</p>}
             <div className="mt-9 grid gap-4 text-sm font-semibold text-slate-200">
               {[setup ? "Hands-on setup by our team" : "Early launch updates", "A conversation about your business needs", "No payment or commitment"].map((item) => (
                 <div key={item} className="flex items-center gap-3"><Check size={17} className="text-[#36d7c1]" />{item}</div>
@@ -104,7 +108,7 @@ export default function WaitlistPage() {
 
                 <label className="grid gap-2 text-sm font-bold">What would you most like Si to help with?<select name="interest" defaultValue="" className="min-h-12 rounded-xl border border-slate-300 bg-white px-4 font-medium outline-none transition focus:border-[#1748e5] focus:ring-4 focus:ring-blue-100"><option value="" disabled>Select an area</option><option>Running the whole business</option><option>Sales and customer relationships</option><option>Marketing</option><option>Finance</option><option>Operations and scheduling</option><option>Customer support</option><option>Automating repeatable work</option><option>Something else</option></select></label>
 
-                <label className="grid gap-2 text-sm font-bold">Anything else we should know?<textarea name="message" maxLength={2000} rows={4} className="rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none transition focus:border-[#1748e5] focus:ring-4 focus:ring-blue-100" /></label>
+                <label className="grid gap-2 text-sm font-bold">{campaign ? "What would you like to get working first?" : "Anything else we should know?"}<textarea name="message" maxLength={2000} rows={4} className="rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none transition focus:border-[#1748e5] focus:ring-4 focus:ring-blue-100" /></label>
 
                 <label className="absolute -left-[9999px]" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
 

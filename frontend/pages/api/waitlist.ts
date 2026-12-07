@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
+import { tradeCampaign } from "@/lib/trade-campaigns";
 
 const WAITLIST_RECIPIENT = "kevin.robinson101@gmail.com";
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
@@ -69,12 +70,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   const setup = req.body?.requestType === "setup";
+  const campaign = setup && typeof req.body?.trade === "string" ? tradeCampaign(req.body.trade) : undefined;
   const lines = [
     setup ? "New Tessaris Setup enquiry" : "New Tessaris launch waitlist request",
     "",
     `Name: ${name}`,
     `Email: ${email}`,
     `Business: ${businessName}`,
+    ...(campaign ? [`Trade: ${campaign.label}`] : []),
     `Phone: ${phone || "Not supplied"}`,
     `Role: ${role || "Not supplied"}`,
     `Business size: ${businessSize || "Not supplied"}`,
