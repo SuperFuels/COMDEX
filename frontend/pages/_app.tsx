@@ -12,20 +12,24 @@ const HUDOverlay = dynamic(() => import("@/components/HUD/HUDOverlay"), { ssr: f
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter();
+  const tradeLanding = router.pathname === "/for/[trade]";
   const immersive =
     router.pathname.startsWith("/glyphnet") ||
     router.pathname.startsWith("/pilot/mobile") ||
     router.query.embed === "tessaris";
 
   return (
-    <div className="flex min-h-screen bg-bg-page text-text-primary font-sans">
+    <div className={`flex bg-bg-page text-text-primary font-sans ${tradeLanding ? "h-dvh" : "min-h-screen"}`}>
       {!immersive && <HUDOverlay />}
 
       <div className="flex-1 flex flex-col">
         {!immersive && <Navbar />}
 
-        {/* NOTE: removed overflow-auto to restore normal page scrolling */}
-        <main className="flex-1 relative">
+        {/* Trade pages scroll below the header because the global CSS locks document scrolling. */}
+        <main
+          className={`flex-1 relative ${tradeLanding ? "min-h-0 overflow-y-auto" : ""}`}
+          tabIndex={tradeLanding ? 0 : undefined}
+        >
           <Component {...pageProps} />
         </main>
       </div>
