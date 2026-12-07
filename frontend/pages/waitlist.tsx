@@ -57,16 +57,15 @@ export default function WaitlistPage() {
       <main className="h-[calc(100vh-72px)] min-h-[calc(100vh-72px)] overflow-y-auto overscroll-y-contain bg-[#f7faff] px-5 py-6 text-[#071329] sm:px-8 sm:py-8">
         <div className="mx-auto grid max-w-[1120px] overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_28px_80px_rgba(7,19,41,.10)] lg:grid-cols-[.82fr_1.18fr]">
           <section className="bg-[#071329] px-7 py-10 text-white sm:px-10 sm:py-14">
-            <div className="text-[11px] font-black uppercase tracking-[.2em] text-blue-300">Tessaris launch</div>
+            <div className="text-[11px] font-black uppercase tracking-[.2em] text-blue-300">{campaign?.label ?? (setup ? "Tessaris Setup" : "Tessaris launch")}</div>
             <h1 className="mt-5 text-balance text-4xl font-black leading-[1.02] tracking-[-.045em] sm:text-5xl">
-              {setup ? "Request Tessaris Setup." : "Join the waitlist for Si."}
+              {campaign ? "Let’s get you set up." : setup ? "Request Tessaris Setup." : "Join the waitlist for Si."}
             </h1>
             <p className="mt-6 text-base leading-7 text-slate-300">
               {setup
                 ? "Tell us what you want to get working. We’ll follow up about scope, availability and pricing."
                 : "Tell us about your business and what you want Tessaris to help run. We will contact you as launch access becomes available."}
             </p>
-            {campaign && <p className="mt-4 font-bold text-blue-200">{campaign.label}</p>}
             <div className="mt-9 grid gap-4 text-sm font-semibold text-slate-200">
               {[setup ? "Hands-on setup by our team" : "Early launch updates", "A conversation about your business needs", "No payment or commitment"].map((item) => (
                 <div key={item} className="flex items-center gap-3"><Check size={17} className="text-[#36d7c1]" />{item}</div>
@@ -101,6 +100,7 @@ export default function WaitlistPage() {
                   <label className="grid gap-2 text-sm font-bold">Phone<input name="phone" type="tel" maxLength={60} autoComplete="tel" className="min-h-12 rounded-xl border border-slate-300 px-4 font-medium outline-none transition focus:border-[#1748e5] focus:ring-4 focus:ring-blue-100" /></label>
                 </div>
 
+                {!campaign && (<>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <label className="grid gap-2 text-sm font-bold">Your role<input name="role" maxLength={120} autoComplete="organization-title" placeholder="Founder, director, operations…" className="min-h-12 rounded-xl border border-slate-300 px-4 font-medium outline-none transition placeholder:text-slate-400 focus:border-[#1748e5] focus:ring-4 focus:ring-blue-100" /></label>
                   <label className="grid gap-2 text-sm font-bold">Business size<select name="businessSize" defaultValue="" className="min-h-12 rounded-xl border border-slate-300 bg-white px-4 font-medium outline-none transition focus:border-[#1748e5] focus:ring-4 focus:ring-blue-100"><option value="" disabled>Select a range</option><option>Just me</option><option>2–10 people</option><option>11–50 people</option><option>51–250 people</option><option>251+ people</option></select></label>
@@ -108,7 +108,9 @@ export default function WaitlistPage() {
 
                 <label className="grid gap-2 text-sm font-bold">What would you most like Si to help with?<select name="interest" defaultValue="" className="min-h-12 rounded-xl border border-slate-300 bg-white px-4 font-medium outline-none transition focus:border-[#1748e5] focus:ring-4 focus:ring-blue-100"><option value="" disabled>Select an area</option><option>Running the whole business</option><option>Sales and customer relationships</option><option>Marketing</option><option>Finance</option><option>Operations and scheduling</option><option>Customer support</option><option>Automating repeatable work</option><option>Something else</option></select></label>
 
-                <label className="grid gap-2 text-sm font-bold">{campaign ? "What would you like to get working first?" : "Anything else we should know?"}<textarea name="message" maxLength={2000} rows={4} className="rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none transition focus:border-[#1748e5] focus:ring-4 focus:ring-blue-100" /></label>
+                </>)}
+
+                <label className="grid gap-2 text-sm font-bold">{campaign ? "What would you like help with? (optional)" : "Anything else we should know?"}<textarea placeholder={campaign ? campaign.exampleNote : undefined} name="message" maxLength={2000} rows={4} className="rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none transition focus:border-[#1748e5] focus:ring-4 focus:ring-blue-100" /></label>
 
                 <label className="absolute -left-[9999px]" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
 

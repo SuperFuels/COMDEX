@@ -2,8 +2,10 @@ const tradeCampaigns = {
   plumbers: {
     label: "Plumbing and heating",
     audience: "For UK plumbers and heating engineers",
-    headline: "Keep the plumbing jobs moving while you’re on the tools.",
-    summary: "Give enquiries, open quotes and finished jobs one place to go. Tessaris helps you keep up with the office work between call-outs, boiler services and installations.",
+    headline: "You fix the leaks. We help with the paperwork.",
+    summary: "Keep up with call-outs, chase boiler quotes and get finished jobs ready to invoice.",
+    photoAlt: "A plumber tightening a pipe fitting beneath a kitchen sink",
+    exampleNote: "The boiler quote went out last Tuesday. No reply yet.",
     example: "A boiler replacement quote goes quiet",
     workflow: [
       ["Quote sent", "Record who received it and when to follow up."],
@@ -19,8 +21,10 @@ const tradeCampaigns = {
   electricians: {
     label: "Electrical contractors",
     audience: "For UK electricians and electrical contractors",
-    headline: "Keep your electrical jobs moving from quote to invoice.",
-    summary: "Keep track of site visits, outstanding quotes and extras agreed on the job. Tessaris helps your team stay on top of the office work while you’re on site.",
+    headline: "You do the wiring. We help with the paperwork.",
+    summary: "Chase quotes, keep track of extras on site and make sure finished jobs get invoiced.",
+    photoAlt: "An electrician fitting a double wall socket in a home renovation",
+    exampleNote: "The customer asked for two extra sockets during the rewire.",
     example: "A rewire picks up extra work on site",
     workflow: [
       ["Extra work logged", "Capture the agreed changes with a note against the job."],
